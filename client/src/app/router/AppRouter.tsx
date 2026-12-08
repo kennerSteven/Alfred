@@ -7,6 +7,9 @@ import { LoginPage } from '../../features/auth/pages/LoginPage.tsx';
 import { CaseRegisterForm } from '../../features/cases/components/CaseRegisterForm.tsx';
 import { CaseDetailView } from '../../features/cases/components/CaseDetailView.tsx';
 import { DashboardPage } from '../../features/dashboard/pages/DashboardPage.tsx';
+import { DeadlinesPage } from '../../features/deadlines/pages/DeadlinesPage.tsx';
+import { ChainOfCustodyPage } from '../../features/chain-of-custody/pages/ChainOfCustodyPage.tsx';
+import { AnalyticsPage } from '../../features/analytics/pages/AnalyticsPage.tsx';
 
 export const AppRouter: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -31,6 +34,9 @@ export const AppRouter: React.FC = () => {
                 <Routes>
                   <Route path="/" element={<Navigate to="/dashboard" replace />} />
                   <Route path="/dashboard" element={<DashboardPage />} />
+                  <Route path="/deadlines" element={<DeadlinesPage />} />
+                  <Route path="/chain-of-custody" element={<ChainOfCustodyPage />} />
+                  <Route path="/analytics" element={<AnalyticsPage />} />
                   <Route path="/cases/:caseId" element={<CaseDetailView />} />
                   <Route
                     path="/cases/new"

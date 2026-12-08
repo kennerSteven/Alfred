@@ -76,8 +76,8 @@ export const CaseDetailView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* CABECERA: REGRESO RÁPIDO */}
-      <div>
+      {/* CABECERA: REGRESO RÁPIDO Y ACCESOS A MÓDULOS V2 DEL CASO */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/dashboard"
           className="inline-flex items-center space-x-2 text-xs font-bold text-[#120B8F] hover:text-[#5087F7] px-3.5 py-1.5 rounded-xl bg-white border border-[#BDC7D7]/70 shadow-2xs hover:shadow-xs transition-all"
@@ -85,6 +85,21 @@ export const CaseDetailView: React.FC = () => {
           <span>&larr;</span>
           <span>Volver al listado</span>
         </Link>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={`/deadlines?case=${criminalCase.caseNumber}`}
+            className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#120B8F] hover:text-[#5087F7] px-3.5 py-1.5 rounded-xl bg-white border border-[#BDC7D7]/70 shadow-2xs hover:border-[#5087F7] transition-all"
+          >
+            <span>Términos del Caso</span>
+          </Link>
+          <Link
+            to={`/chain-of-custody?case=${criminalCase.caseNumber}`}
+            className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#5087F7] hover:text-white hover:bg-[#5087F7] px-3.5 py-1.5 rounded-xl bg-[#5087F7]/10 border border-[#5087F7]/30 transition-all"
+          >
+            <span>Cadena de Custodia EMP</span>
+          </Link>
+        </div>
       </div>
 
       {/* ALERTA DE COINCIDENCIAS (SIEMPRE VISIBLE ARRIBA SI EXISTE) */}
